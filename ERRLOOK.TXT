@@ -4,7 +4,7 @@ README
 
 
 Created: 05:30 PM 11/23/2023
-Last Updated: 03:00 PM 03/02/2025
+Last Updated: 04:55 PM 12/20/2026
 
 Contents:
 =========
@@ -20,6 +20,9 @@ ERRORS
 4.> Error Message "Command line is too long"
 5.> Error Message "Order by column xxx not allowed with this
     processor. Only the ID can be present."
+
+MISCELLANEOUS ISSUES
+1.> Issues When Using String Templates In Data Change Code
 
 --------------------------------------------------------------------------
 
@@ -90,4 +93,20 @@ and the most efficient way of doing this is by id. Do not sort the results as
 this will add a sort by id. This has no effect on your code (you still just
 iterate over the results), but will dramatically improve the performance on
 large reult sets.
+
+
+--------------------------------------------------------------------------
+
+MISCELLANEOUS ISSUES
+
+1. Issues When Using String Templates In Data Change Code:
+==========================================================
+
+The DataChangeAPI WS-I web service does not like string templates.
+
+If the ${ EXPRESSION } syntax is used in a data change script, the API handler
+is going to silently strip all occurrences of "${ EXPRESSION }" from the script
+during the script registration phase. A known workaround is to import the script
+via the administration Import Data screen, but this is not recommended. When
+writing a data change script, always build strings via concatenation.
 
